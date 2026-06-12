@@ -1,6 +1,8 @@
 #include <stdio.h>
 #include <string.h>
 
+#define MAX 100
+
 struct Equipo {
     int codigo;
     char nombre[50];
@@ -9,7 +11,56 @@ struct Equipo {
     char estado[30];
 };
 
-struct Equipo equipo;
+struct Equipo equipos[MAX];
+int total=0;
+
+void registrar() {
+    if (total >= MAX) {
+        printf("No se pueden registrar mas equipos.\n");
+        return;
+    }
+
+    printf("Codigo: ");
+    scanf("%d", &equipos[total].codigo);
+    getchar();
+
+    printf("Nombre: ");
+    fgets(equipos[total].nombre, 50, stdin);
+    equipos[total].nombre[strcspn(equipos[total].nombre, "\n")] = 0;
+
+    printf("Marca: ");
+    fgets(equipos[total].marca, 50, stdin);
+    equipos[total].marca[strcspn(equipos[total].marca, "\n")] = 0;
+
+    printf("Precio: ");
+    scanf("%f", &equipos[total].precio);
+    getchar();
+
+    printf("Estado: ");
+    fgets(equipos[total].estado, 30, stdin);
+    equipos[total].estado[strcspn(equipos[total].estado, "\n")] = 0;
+
+    total++;
+
+    printf("Equipo registrado correctamente.\n");
+}
+
+void mostrar() {
+    if (total == 0) {
+        printf("No hay equipos registrados.\n");
+        return;
+    }
+
+    for (int i = 0; i < total; i++) {
+        printf("\n--- Equipo %d ---\n", i + 1);
+        printf("Codigo: %d\n", equipos[i].codigo);
+        printf("Nombre: %s\n", equipos[i].nombre);
+        printf("Marca: %s\n", equipos[i].marca);
+        printf("Precio: %.2f\n", equipos[i].precio);
+        printf("Estado: %s\n", equipos[i].estado);
+    }
+}
+
 
 int main(){
     int opc;
@@ -27,37 +78,13 @@ int main(){
 
     switch(opc) {
         case 1:
-            printf("Codigo: ");
-            scanf("%d", &equipo.codigo);
-            getchar();
-
-            printf("Nombre: ");
-            fgets(equipo.nombre, 50, stdin);
-            equipo.nombre[strcspn(equipo.nombre, "\n")] = 0;
-
-            printf("Marca: ");
-            fgets(equipo.marca, 50, stdin);
-            equipo.marca[strcspn(equipo.marca, "\n")] = 0;
-
-            printf("Precio: ");
-            scanf("%f", &equipo.precio);
-            getchar();
-
-            printf("Estado: ");
-            fgets(equipo.estado, 30, stdin);
-            equipo.estado[strcspn(equipo.estado, "\n")] =0;
+            registrar();
             break;
-
-            case 2:
-            printf("\n--- Datos del equipo ---\n");
-
-            printf("Codigo: %d\n", equipo.codigo);
-            printf("Nombre: %s\n", equipo.nombre);
-            printf("Marca: %s\n", equipo.marca);
-            printf("Precio: %.2f\n", equipo.precio);
-            printf("Estado: %s\n", equipo.estado);
-
+        
+        case 2:
+            mostrar();
             break;
+        
     }
     
     } while(opc != 5);
