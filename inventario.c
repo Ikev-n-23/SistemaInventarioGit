@@ -41,13 +41,24 @@ int main(){
 
             printf("Precio: ");
             scanf("%f", &equipo.precio);
+            getchar();
 
             printf("Estado: ");
             fgets(equipo.estado, 30, stdin);
             equipo.estado[strcspn(equipo.estado, "\n")] =0;
+            break;
+
+            case 2:
+            printf("\n--- Datos del equipo ---\n");
+
+            printf("Codigo: %d\n", equipo.codigo);
+            printf("Nombre: %s\n", equipo.nombre);
+            printf("Marca: %s\n", equipo.marca);
+            printf("Precio: %.2f\n", equipo.precio);
+            printf("Estado: %s\n", equipo.estado);
 
             break;
-        }
+    }
     
     } while(opc != 5);
 
