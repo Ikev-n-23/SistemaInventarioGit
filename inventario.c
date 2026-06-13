@@ -14,31 +14,87 @@ struct Equipo {
 struct Equipo equipos[MAX];
 int total=0;
 
+int entero(char mensaje[]) {
+    int valor;
+    int valido;
+
+    do {
+        printf("%s", mensaje);
+        valido = scanf("%d", &valor);
+        getchar();
+
+        if (valido != 1 || valor <= 0) {
+            printf("Error: debe ingresar un entero positivo.\n");
+        }
+
+    } while (valido != 1 || valor <= 0);
+
+    return valor;
+}
+
+float decimal(char mensaje[]) {
+    float valor;
+    int valido;
+
+    do {
+        printf("%s", mensaje);
+        valido = scanf("%f", &valor);
+        getchar();
+
+        if (valido != 1 || valor <= 0) {
+            printf("Error: debe ingresar un numero positivo.\n");
+        }
+
+    } while (valido != 1 || valor <= 0);
+
+    return valor;
+}
+
+void texto(char texto[], int tam, char mensaje[]) {
+    do {
+        printf("%s", mensaje);
+        fgets(texto, tam, stdin);
+        texto[strcspn(texto, "\n")] = 0;
+
+        if (strlen(texto) == 0) {
+            printf("Error: no puede dejar el campo vacio.\n");
+        }
+
+    } while (strlen(texto) == 0);
+}
+
 void registrar() {
     if (total >= MAX) {
         printf("No se pueden registrar mas equipos.\n");
         return;
     }
 
-    printf("Codigo: ");
-    scanf("%d", &equipos[total].codigo);
-    getchar();
+    int codigo;
+    int repetido;
 
-    printf("Nombre: ");
-    fgets(equipos[total].nombre, 50, stdin);
-    equipos[total].nombre[strcspn(equipos[total].nombre, "\n")] = 0;
+    do {
+        repetido = 0;
 
-    printf("Marca: ");
-    fgets(equipos[total].marca, 50, stdin);
-    equipos[total].marca[strcspn(equipos[total].marca, "\n")] = 0;
+        codigo = entero("Codigo: ");
 
-    printf("Precio: ");
-    scanf("%f", &equipos[total].precio);
-    getchar();
+        for (int i = 0; i < total; i++) {
+            if (equipos[i].codigo == codigo) {
+                printf("Error: ese codigo ya existe. Intente otro.\n");
+                repetido = 1;
+                break;
+            }
+        }
 
-    printf("Estado: ");
-    fgets(equipos[total].estado, 30, stdin);
-    equipos[total].estado[strcspn(equipos[total].estado, "\n")] = 0;
+    } while (repetido);
+    equipos[total].codigo = codigo;
+
+    texto(equipos[total].nombre, 50, "Nombre: ");
+
+    texto(equipos[total].marca, 50, "Marca: ");
+
+    equipos[total].precio = decimal("Precio: ");
+
+    texto(equipos[total].estado, 30, "Estado: ");
 
     total++;
 
@@ -84,21 +140,13 @@ void modificar() {
     for (int i = 0; i < total; i++) {
             if (equipos[i].codigo == cod) {
 
-                printf("Ingrese el nuevo nombre: ");
-                fgets(equipos[i].nombre, 50, stdin);
-                equipos[i].nombre[strcspn(equipos[i].nombre, "\n")] = 0;
+               texto(equipos[i].nombre, 50, "Ingrese el nuevo nombre: ");
+               
+               texto(equipos[i].marca, 50, "Ingrese la nueva marca: ");
 
-                printf("Ingrese la nueva marca: ");
-                fgets(equipos[i].marca, 50, stdin);
-                equipos[i].marca[strcspn(equipos[i].marca, "\n")] = 0;
+               equipos[i].precio = decimal("Ingrese el nuevo precio: ");
 
-                printf("Ingrese el nuevo precio: ");
-                scanf("%f", &equipos[i].precio);
-                getchar();
-
-                printf("Ingrese el nuevo estado: ");
-                fgets(equipos[i].estado, 30, stdin);
-                equipos[i].estado[strcspn(equipos[i].estado, "\n")] = 0;
+               texto(equipos[i].estado, 30, "Ingrese el nuevo estado: ");
 
                 printf("Equipo modificado correctamente.\n");
                 encontrado = 1;
@@ -147,7 +195,6 @@ void eliminar(){
             break;
             }
     
-    
     } 
     if (!encontrado) {
             printf("Codigo no encontrado. Intente nuevamente.\n");
@@ -166,9 +213,7 @@ int main(){
     printf("3. Modificar equipo\n");
     printf("4. Eliminar equipo\n");
     printf("5. Salir\n");
-    printf("Seleccione una opcion: ");
-    scanf("%d",&opc);
-    getchar();
+    opc = entero("Seleccione una opcion: ");
 
     switch(opc) {
         case 1:
@@ -186,7 +231,13 @@ int main(){
         case 4:
             eliminar();
             break; 
-            
+
+        case 5:
+        printf("Saliendo del sistema...\n");
+        break;
+
+        default:
+        printf("Opcion invalida.\n");
     }
     
     } while(opc != 5);
