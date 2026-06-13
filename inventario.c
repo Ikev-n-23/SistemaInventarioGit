@@ -60,7 +60,56 @@ void mostrar() {
         printf("Estado: %s\n", equipos[i].estado);
     }
 }
+void modificar() {
+    if (total == 0) {
+        printf("No hay equipos registrados.\n");
+        return;
+    }
 
+    int cod;
+    int encontrado;
+
+    do{
+    encontrado=0;
+    printf("\n-- Equipos disponibles--\n");
+    for (int i=0; i<total; i++){
+        printf("Codigo: %d | Nombre: %s\n", equipos[i].codigo, equipos[i].nombre);
+    }
+    printf("Ingrese el codigo del equipo a modificar: ");
+    scanf("%d",&cod);
+    getchar();
+
+    for (int i = 0; i < total; i++) {
+            if (equipos[i].codigo == cod) {
+
+                printf("Ingrese el nuevo nombre: ");
+                fgets(equipos[i].nombre, 50, stdin);
+                equipos[i].nombre[strcspn(equipos[i].nombre, "\n")] = 0;
+
+                printf("Ingrese la nueva marca: ");
+                fgets(equipos[i].marca, 50, stdin);
+                equipos[i].marca[strcspn(equipos[i].marca, "\n")] = 0;
+
+                printf("Ingrese el nuevo precio: ");
+                scanf("%f", &equipos[i].precio);
+                getchar();
+
+                printf("Ingrese el nuevo estado: ");
+                fgets(equipos[i].estado, 30, stdin);
+                equipos[i].estado[strcspn(equipos[i].estado, "\n")] = 0;
+
+                printf("Equipo modificado correctamente.\n");
+                encontrado = 1;
+                break;
+            }
+        }
+
+        if (!encontrado) {
+            printf("Codigo no encontrado. Intente nuevamente.\n");
+        }
+
+    } while (!encontrado);
+}
 
 int main(){
     int opc;
@@ -83,11 +132,13 @@ int main(){
         
         case 2:
             mostrar();
-            break;
-        
+            break;    
+
+        case 3:
+            modificar();
+            break;  
     }
     
     } while(opc != 5);
-
     return 0;
 }
