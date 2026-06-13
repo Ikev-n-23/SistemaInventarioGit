@@ -60,6 +60,7 @@ void mostrar() {
         printf("Estado: %s\n", equipos[i].estado);
     }
 }
+
 void modificar() {
     if (total == 0) {
         printf("No hay equipos registrados.\n");
@@ -75,6 +76,7 @@ void modificar() {
     for (int i=0; i<total; i++){
         printf("Codigo: %d | Nombre: %s\n", equipos[i].codigo, equipos[i].nombre);
     }
+
     printf("Ingrese el codigo del equipo a modificar: ");
     scanf("%d",&cod);
     getchar();
@@ -111,6 +113,49 @@ void modificar() {
     } while (!encontrado);
 }
 
+void eliminar(){
+    if (total == 0) {
+        printf("No hay equipos registrados.\n");
+        return;
+    }
+
+    int cod;
+    int encontrado;
+
+    do{
+    encontrado=0;
+    printf("\n-- Equipos disponibles--\n");
+    for (int i=0; i<total; i++){
+        printf("Codigo: %d | Nombre: %s\n", equipos[i].codigo, equipos[i].nombre);
+    }
+
+    printf("Ingrese el codigo del equipo a eliminar: ");
+    scanf("%d",&cod);
+    getchar();
+
+    for (int i = 0; i < total; i++) {
+        if (equipos[i].codigo == cod) {
+
+            for (int j = i; j < total - 1; j++) {
+                equipos[j] = equipos[j + 1];
+            }
+
+            total--;
+            encontrado = 1;
+
+            printf("Equipo eliminado correctamente.\n");
+            break;
+            }
+    
+    
+    } 
+    if (!encontrado) {
+            printf("Codigo no encontrado. Intente nuevamente.\n");
+    }
+    
+    } while (!encontrado);
+}
+
 int main(){
     int opc;
 
@@ -137,6 +182,11 @@ int main(){
         case 3:
             modificar();
             break;  
+        
+        case 4:
+            eliminar();
+            break; 
+            
     }
     
     } while(opc != 5);
